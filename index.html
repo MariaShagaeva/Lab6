@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Безопасная доска комментариев</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="header-subtitle">Модуль 6 • Безопасность и отладка</span>
+        <h1>Доска комментариев</h1>
+      </div>
+      <div class="counter-badge" id="comments-counter">Всего комментариев: 0</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Форма добавления комментария -->
+    <section class="form-card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Оставить запись</h2>
+      <form id="comment-form" novalidate>
+        <div class="field-group">
+          <div class="label-row">
+            <label for="author-input">Имя</label>
+            <span class="hint">от 2 до 30 символов</span>
+          </div>
+          <input
+            type="text"
+            id="author-input"
+            name="author"
+            placeholder="Введите ваше имя"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="text-input">Комментарий</label>
+            <span class="hint" id="char-counter">0 / 200</span>
+          </div>
+          <textarea
+            id="text-input"
+            name="comment"
+            rows="4"
+            placeholder="Напишите сообщение"
+          ></textarea>
+        </div>
+
+        <!-- Сообщение об ошибке рядом с формой -->
+        <div id="error-box" class="error-message" role="alert" aria-live="polite" hidden></div>
+
+        <button type="submit" class="btn-submit">Добавить комментарий</button>
+      </form>
+    </section>
+
+    <!-- Список комментариев -->
+    <section class="list-section" aria-labelledby="list-heading">
+      <h2 id="list-heading">Лента записей</h2>
+      <div id="comments-list" class="comments-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
